@@ -1,0 +1,86 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: dark;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  /* Respect users who prefer reduced motion: calm the animations down. */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  body {
+    @apply bg-base text-slate-200 antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+
+  /* Custom selection + scrollbar to match the theme */
+  ::selection {
+    @apply bg-arbitrum/30 text-white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #050816;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, #1b6fd1, #6d3fff);
+    border-radius: 9999px;
+    border: 2px solid #050816;
+  }
+}
+
+@layer components {
+  /* Reusable gradient text utility */
+  .text-gradient {
+    @apply bg-gradient-to-r from-arbitrum via-ethereum to-accent bg-clip-text text-transparent;
+  }
+
+  /* Section vertical rhythm */
+  .section {
+    @apply py-20 sm:py-28;
+  }
+
+  /* Animated conic gradient ring used on the hero */
+  .conic-ring {
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg,
+      rgba(40, 160, 240, 0.6) 60deg,
+      rgba(155, 108, 255, 0.6) 180deg,
+      transparent 300deg
+    );
+  }
+}
+
+@layer utilities {
+  /* Shimmering skeleton block for loading states */
+  .skeleton {
+    @apply relative overflow-hidden bg-white/[0.04];
+  }
+  .skeleton::after {
+    @apply absolute inset-0 -translate-x-full animate-shimmer bg-gradient-to-r from-transparent via-white/10 to-transparent;
+    content: "";
+  }
+}
